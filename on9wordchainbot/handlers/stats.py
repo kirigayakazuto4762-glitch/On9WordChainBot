@@ -6,13 +6,10 @@ from typing import Any, Dict, List, Tuple
 
 import aiofiles
 import aiofiles.os
-import matplotlib.pyplot as plt
 from aiocache import cached
 from aiogram import types
 from aiogram.utils.markdown import quote_html
 from asyncpg import Record
-from matplotlib.dates import DateFormatter
-from matplotlib.ticker import MaxNLocator
 
 from .. import dp, pool
 from ..utils import has_star, send_groups_only_message
@@ -115,6 +112,18 @@ async def cmd_trends(message: types.Message) -> None:
         assert days > 1, "smh"
     except (ValueError, AssertionError) as e:
         await message.reply(f"`{e.__class__.__name__}: {str(e)}`", allow_sending_without_reply=True)
+        return
+
+    # Lazy import matplotlib so the bot can run without it; only this command needs it
+    try:
+        import matplotlib.pyplot as plt
+        from matplotlib.dates import DateFormatter
+        from matplotlib.ticker import MaxNLocator
+    except Exception:
+        await message.reply(
+            "Trends feature unavailable: matplotlib is not installed.",
+            allow_sending_without_reply=True
+        )
         return
 
     t = time.time()  # Measure time used to generate graphs

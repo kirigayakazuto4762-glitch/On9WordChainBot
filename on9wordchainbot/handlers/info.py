@@ -32,12 +32,8 @@ async def cmd_help(message: types.Message) -> None:
             "/troubleshoot - Resolve common issues\n"
             "/reqaddword - Request addition of words\n"
             "/feedback - Send feedback to bot owner\n\n"
-            "You may message [Jono](tg://user?id=463998526) "
-            "in *English / Cantonese* if you have issues with the bot.\n"
-            "Official Group: https://t.me/+T30aTNo-2Xx2kc52\n"
-            "Word Additions Channel (with status updates): @on9wcwa\n"
-            "Source Code: [jonowo/on9wordchainbot](https://github.com/jonowo/on9wordchainbot)\n"
-            "Epic icon designed by [Adri](tg://user?id=303527690)"
+            "If you need help with this bot, message the owner in private.\n"
+            "Source Code: https://github.com/jonowo/on9wordchainbot"
         ),
         allow_sending_without_reply=True
     )

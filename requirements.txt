@@ -1,10 +1,11 @@
 aiocache
 aiofiles
-aiogram
+aiogram==2.25.1
 aiohttp[speedups]
 asyncio-periodic
 asyncpg
-matplotlib
+
 pillow
-pycairo
-DAWG
+
+DAWG-Python
+
